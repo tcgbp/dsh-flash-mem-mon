@@ -9,6 +9,13 @@ registers a host-memory-alert provider (RSS absolute thresholds, RSS growth rate
 Major GC frequency) via `ctx.get('dockFlashAlerts')` and exposes `/memory-trend`
 for the trend sparklines shown in the panel.
 
+## 0.2.4
+
+**兼容声明放宽，无功能改动。** `engines.dsh` 由 `>=0.2.1-rc.1 <0.3.0` 改为 `>=0.2.1-rc.1 <1.0.0-0`，DSH 0.4.0 起不再因上限拒载；0.2.x 下限不变，1.0 作为下一道兼容闸门。已用 DSH 自身的 `evaluatePluginCompatibility()` 在 0.4.0-rc.1 上实测通过。
+
+本版同时首次带上此前已升号但未发布的 `0.2.3` 内容：RSS 绝对阈值收敛为单一告警档，并放宽告警滑块区间（`ece375a`、`fda86bc`）。
+
+
 ## 0.2.2
 
 **归档清理阈值收敛 + 发布资源补齐。** 对 0.2.1 新增的「清理归档会话」功能做默认值/范围收窄，并把语言资源纳入发布：

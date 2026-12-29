@@ -23,10 +23,7 @@ export interface PureSample {
  * divergence.
  */
 export interface AlertDefaults {
-  memThresholdInfo: number
   memThresholdWarning: number
-  memThresholdError: number
-  memThresholdCritical: number
   memPollBase: number
   memPollMin: number
   gcThreshold: number
@@ -35,10 +32,7 @@ export interface AlertDefaults {
 }
 
 export const DEFAULT_ALERT_CONFIG: AlertDefaults = {
-  memThresholdInfo: 256,
   memThresholdWarning: 512,
-  memThresholdError: 1024,
-  memThresholdCritical: 1536,
   memPollBase: 60000,
   memPollMin: 2000,
   gcThreshold: 0.5,

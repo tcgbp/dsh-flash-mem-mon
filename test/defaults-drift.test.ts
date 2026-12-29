@@ -67,9 +67,6 @@ test('DEFAULT_ALERT_CONFIG has exactly the expected keys', () => {
     'memGrowthAlertPerMin',
     'memPollBase',
     'memPollMin',
-    'memThresholdCritical',
-    'memThresholdError',
-    'memThresholdInfo',
     'memThresholdWarning',
   ])
 })

@@ -68,10 +68,7 @@ export const inject: string[] = ['workspaceRegistry']
 // _MEM_ALERT_DEFAULTS); test/defaults-drift.test.ts guarantees they never
 // drift from this source of truth.
 
-const DEFAULT_MEM_THRESHOLD_INFO = DEFAULT_ALERT_CONFIG.memThresholdInfo
 const DEFAULT_MEM_THRESHOLD_WARNING = DEFAULT_ALERT_CONFIG.memThresholdWarning
-const DEFAULT_MEM_THRESHOLD_ERROR = DEFAULT_ALERT_CONFIG.memThresholdError
-const DEFAULT_MEM_THRESHOLD_CRITICAL = DEFAULT_ALERT_CONFIG.memThresholdCritical
 const DEFAULT_MEM_POLL_BASE = DEFAULT_ALERT_CONFIG.memPollBase
 const DEFAULT_MEM_POLL_MIN = DEFAULT_ALERT_CONFIG.memPollMin
 const DEFAULT_GC_THRESHOLD = DEFAULT_ALERT_CONFIG.gcThreshold
@@ -80,7 +77,7 @@ const DEFAULT_ARCHIVED_CLEANUP_THRESHOLD = DEFAULT_ALERT_CONFIG.archivedCleanupT
 
 // Session-footprint (disk) polling interval. Deliberately NOT a member of
 // DEFAULT_ALERT_CONFIG: test/defaults-drift.test.ts asserts that object contains
-// EXACTLY the 8 memory/GC keys, and a footprint key here would break that
+// EXACTLY the 6 memory/GC keys, and a footprint key here would break that
 // precise set. Disk scans are comparatively expensive (recursive readdir +
 // stat over every session directory), so they run far less often than memory.
 // The host caches the last scan and the client reads the cached snapshot, so
@@ -98,10 +95,7 @@ const SINCE_ALL = 0
 
 /** Resolved volatile config — each field is a live reference read with .get(). */
 export interface MemMonConfig {
-  memThresholdInfo: Volatile<number>
   memThresholdWarning: Volatile<number>
-  memThresholdError: Volatile<number>
-  memThresholdCritical: Volatile<number>
   memPollBase: Volatile<number>
   memPollMin: Volatile<number>
   gcThreshold: Volatile<number>
@@ -110,10 +104,7 @@ export interface MemMonConfig {
 }
 
 export const Config = Schema.object({
-  memThresholdInfo: Schema.number().default(DEFAULT_MEM_THRESHOLD_INFO).volatile(),
   memThresholdWarning: Schema.number().default(DEFAULT_MEM_THRESHOLD_WARNING).volatile(),
-  memThresholdError: Schema.number().default(DEFAULT_MEM_THRESHOLD_ERROR).volatile(),
-  memThresholdCritical: Schema.number().default(DEFAULT_MEM_THRESHOLD_CRITICAL).volatile(),
   memPollBase: Schema.number().default(DEFAULT_MEM_POLL_BASE).volatile(),
   memPollMin: Schema.number().default(DEFAULT_MEM_POLL_MIN).volatile(),
   gcThreshold: Schema.number().default(DEFAULT_GC_THRESHOLD).volatile(),

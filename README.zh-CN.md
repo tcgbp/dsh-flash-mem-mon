@@ -16,11 +16,8 @@ dsh plugin --profile <profile> add dsh-flash-mem-mon
 
 | 设置 | 默认值 | 说明 |
 |---|---|---|
-| `memThresholdInfo` | 256 MB | RSS 信息阈值 |
-| `memThresholdWarning` | 512 MB | RSS 警告阈值 |
-| `memThresholdError` | 1024 MB | RSS 错误阈值 |
-| `memThresholdCritical` | 1536 MB | RSS 严重阈值 |
-| `memPollBase` | 30000 ms | 基础轮询间隔 |
+| `memThresholdWarning` | 512 MB | RSS 绝对值阈值 — 唯一告警级别（RSS ≥ 阈值时触发警告） |
+| `memPollBase` | 60000 ms | 基础轮询间隔 |
 | `memPollMin` | 2000 ms | 最小轮询间隔 |
 | `gcThreshold` | 0.5 /min | Major GC 频率告警阈值（最近 5 分钟事件/分钟）；作为 RSS 尚未告警前的提前预警，RSS（绝对值或增长率）告警有效时自动抑制。设为 0 关闭 |
 

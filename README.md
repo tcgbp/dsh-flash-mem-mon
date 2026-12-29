@@ -16,11 +16,8 @@ All settings are live-editable (volatile) and take effect immediately:
 
 | Setting | Default | Description |
 |---|---|---|
-| `memThresholdInfo` | 256 MB | RSS info threshold |
-| `memThresholdWarning` | 512 MB | RSS warning threshold |
-| `memThresholdError` | 1024 MB | RSS error threshold |
-| `memThresholdCritical` | 1536 MB | RSS critical threshold |
-| `memPollBase` | 30000 ms | Base polling interval |
+| `memThresholdWarning` | 512 MB | RSS absolute-value threshold — the single warning severity (fires when RSS ≥ threshold) |
+| `memPollBase` | 60000 ms | Base polling interval |
 | `memPollMin` | 2000 ms | Minimum polling interval |
 | `gcThreshold` | 0.5 /min | Major GC frequency alert threshold (events/min over the last 5 min); an early warning that is suppressed while an RSS (absolute or growth) alert is active. Set 0 to disable |
 | `memGrowthAlertPerMin` | 1 MB/min | RSS growth-rate (linear-regression slope) alert threshold, applied with trend = up |

@@ -2,10 +2,7 @@
 // tested without pulling in cordis / node HTTP / GC-entry types. Everything
 // here is a pure function of its inputs.
 export const DEFAULT_ALERT_CONFIG = {
-    memThresholdInfo: 256,
     memThresholdWarning: 512,
-    memThresholdError: 1024,
-    memThresholdCritical: 1536,
     memPollBase: 60000,
     memPollMin: 2000,
     gcThreshold: 0.5,
